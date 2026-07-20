@@ -1,0 +1,46 @@
+{% extends 'base_dashboard.html' %} {% block title %} Dashboard {% endblock %}
+{% block page_title %} Dashboard {% endblock %} {% block content %}
+
+<div class="row g-4">
+	<div class="col-md-4">
+		<div class="card shadow-sm border-0">
+			<div class="card-body">
+				<h5 class="card-title">Usuário</h5>
+				<p class="card-text">
+					{{ request.user.first_name }} {{ request.user.last_name }}
+				</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-md-4">
+		<div class="card shadow-sm border-0">
+			<div class="card-body">
+				<h5 class="card-title">Email</h5>
+				<p class="card-text">{{ request.user.email }}</p>
+			</div>
+		</div>
+	</div>
+
+	<div class="col-md-4">
+		<div class="card shadow-sm border-0">
+			<div class="card-body">
+				<h5 class="card-title">Status</h5>
+				<p class="card-text">Conta ativa</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div class="card mt-5 shadow-sm border-0">
+	<div class="card-body">
+		<h4 class="card-title">Área logada</h4>
+		<p class="card-text">
+			Esta página só pode ser acessada por usuários autenticados.
+		</p>
+
+		<button class="btn btn-primary">Ação principal</button>
+	</div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,103 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="stylesheet" href="{% static 'accounts/css/style.css' %}" />
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+		/>
+		<title>Login</title>
+	</head>
+	<body>
+		<div class="container" id="container">
+			<div class="form-container sign-up">
+				<form method="POST">
+					{% csrf_token %}
+
+					<input type="hidden" name="tipo" value="cadastro" />
+
+					<h1>Crie uma conta</h1>
+
+					<div class="social-icons">
+						<a href="#" class="icon">
+							<i class="fa-brands fa-google"></i>
+						</a>
+						<a href="#" class="icon">
+							<i class="fa-brands fa-github"></i>
+						</a>
+					</div>
+
+					<span>ou use seu email para se cadastrar</span>
+
+					<input
+						type="text"
+						name="nome_completo"
+						placeholder="Nome Completo"
+						required
+					/>
+					<input type="email" name="email" placeholder="Email" required />
+					<input
+						type="password"
+						name="senha"
+						placeholder="Senha"
+						required
+					/>
+
+					<button type="submit">Cadastrar</button>
+				</form>
+			</div>
+			<div class="form-container sign-in">
+				<form method="POST">
+					{% csrf_token %}
+
+					<input type="hidden" name="tipo" value="login" />
+
+					<h1>Login</h1>
+
+					<div class="social-icons">
+						<a href="#" class="icon">
+							<i class="fa-brands fa-google"></i>
+						</a>
+						<a href="#" class="icon">
+							<i class="fa-brands fa-github"></i>
+						</a>
+					</div>
+
+					<span>ou use seu email e senha</span>
+
+					<input type="email" name="email" placeholder="Email" required />
+					<input
+						type="password"
+						name="senha"
+						placeholder="Senha"
+						required
+					/>
+
+					<a href="#">Esqueceu sua senha?</a>
+
+					<button type="submit">Acessar</button>
+				</form>
+			</div>
+			<div class="toggle-container">
+				<div class="toggle">
+					<div class="toggle-panel toggle-left">
+						<h1>Bem vindo de volta!</h1>
+						<p>Entre seu login para usar todos os recursos do site</p>
+						<button class="hidden" id="login">Acessar</button>
+					</div>
+					<div class="toggle-panel toggle-right">
+						<h1>Olá, amigo!</h1>
+						<p>Registre-se para usar todos os recursos do site</p>
+						<button class="hidden" id="register">Cadastrar</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script src="{% static 'accounts/js/LoginScript.js' %}"></script>
+	</body>
+</html>
