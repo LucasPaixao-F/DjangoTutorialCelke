@@ -1,0 +1,54 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}Editar ficha{% endblock %}
+{% block page_title %}Editar ficha do jogador{% endblock %}
+
+{% block content %}
+
+<div class="card shadow-sm border-0">
+   <div class="card-body">
+      <div class="mb-4">
+         <h4>
+            {{ ficha.nome_personagem|default:"Personagem sem nome" }}
+         </h4>
+
+         <span class="text-muted">
+            Jogador: {{ ficha.jogador.email }}
+         </span>
+      </div>
+
+      <form method="post">
+         {% csrf_token %}
+
+         <div class="row g-3">
+            {% for campo in form %}
+            <div class="col-md-4">
+               <label class="form-label">
+                  {{ campo.label }}
+               </label>
+
+               {{ campo }}
+
+               {% if campo.errors %}
+               <div class="text-danger small">
+                  {{ campo.errors }}
+               </div>
+               {% endif %}
+            </div>
+            {% endfor %}
+         </div>
+
+         <div class="mt-4">
+            <button type="submit" class="btn btn-primary">
+               Salvar alterações
+            </button>
+
+            <a href="{% url 'fichas:area_mestre' %}" class="btn btn-outline-secondary">
+               Voltar
+            </a>
+         </div>
+      </form>
+   </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+Minha Ficha
+{% endblock %}
+
+{% block page_title %}
+Minha Ficha de RPG
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+            {{ message }}
+
+            <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="alert"
+            ></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+	<div class="card shadow-sm border-0 mb-4">
+		<div class="card-body">
+			<h4 class="card-title mb-4">Informações do personagem</h4>
+
+			<div class="row g-3">
+				<div class="col-md-6">
+					<label class="form-label">
+						{{ form.nome_personagem.label }}
+					</label>
+
+					{{ form.nome_personagem }} {{ form.nome_personagem.errors }}
+				</div>
+
+				<div class="col-md-2">
+					<label class="form-label"> {{ form.nivel.label }} </label>
+
+					{{ form.nivel }} {{ form.nivel.errors }}
+				</div>
+
+				<div class="col-md-2">
+					<label class="form-label"> {{ form.raca.label }} </label>
+
+					{{ form.raca }} {{ form.raca.errors }}
+				</div>
+
+				<div class="col-md-2">
+					<label class="form-label"> {{ form.classe.label }} </label>
+
+					{{ form.classe }} {{ form.classe.errors }}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card shadow-sm border-0 mb-4">
+		<div class="card-body">
+			<h4 class="card-title mb-4">Atributos</h4>
+
+			<div class="row g-3">
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.forca.label }}</label>
+					{{ form.forca }} {{ form.forca.errors }}
+				</div>
+
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.destreza.label }}</label>
+					{{ form.destreza }} {{ form.destreza.errors }}
+				</div>
+
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.constituicao.label }}</label>
+					{{ form.constituicao }} {{ form.constituicao.errors }}
+				</div>
+
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.inteligencia.label }}</label>
+					{{ form.inteligencia }} {{ form.inteligencia.errors }}
+				</div>
+
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.sabedoria.label }}</label>
+					{{ form.sabedoria }} {{ form.sabedoria.errors }}
+				</div>
+
+				<div class="col-md-2 col-6">
+					<label class="form-label">{{ form.carisma.label }}</label>
+					{{ form.carisma }} {{ form.carisma.errors }}
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="card shadow-sm border-0">
+		<div class="card-body">
+			<h4 class="card-title mb-4">Combate</h4>
+
+			<div class="row g-3">
+				<div class="col-md-4">
+					<label class="form-label">
+						{{ form.pontos_vida_atual.label }}
+					</label>
+
+					{{ form.pontos_vida_atual }} {{ form.pontos_vida_atual.errors }}
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">
+						{{ form.pontos_vida_maximo.label }}
+					</label>
+
+					{{ form.pontos_vida_maximo }} {{ form.pontos_vida_maximo.errors}}
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">
+						{{ form.classe_armadura.label }}
+					</label>
+
+					{{ form.classe_armadura }} {{ form.classe_armadura.errors }}
+				</div>
+			</div>
+
+			<button type="submit" class="btn btn-primary mt-4">
+				Salvar ficha
+			</button>
+		</div>
+	</div>
+</form>
+
+{% endblock %}

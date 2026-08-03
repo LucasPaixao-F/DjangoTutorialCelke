@@ -1,0 +1,70 @@
+{% extends 'base_dashboard.html' %}
+
+{% block title %}
+Área do mestre
+{% endblock%}
+
+{% block page_title %}
+Área do mestre
+{% endblock %}
+
+{% block content %}
+
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-{{ message.tags }}">
+	{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+
+<div class="card shadow-sm border-0">
+	<div class="card-body">
+		<h4 class="card-title mb-4">Fichas dos jogadores</h4>
+
+		<div class="table-responsive">
+			<table class="table table-hover align-middle">
+				<thead>
+					<tr>
+						<th>Personagem</th>
+						<th>Jogador</th>
+						<th>Classe</th>
+						<th>Nível</th>
+						<th>Atualização</th>
+						<th></th>
+					</tr>
+				</thead>
+
+				<tbody>
+					{% for ficha in fichas %}
+					<tr>
+						<td>{{ ficha.nome_personagem|default:"Sem nome" }}</td>
+
+						<td>{{ ficha.jogador.email }}</td>
+
+						<td>{{ ficha.classe|default:"Não informada" }}</td>
+
+						<td>{{ ficha.nivel }}</td>
+
+						<td>{{ ficha.atualizado_em|date:"d/m/Y H:i" }}</td>
+
+						<td class="text-end">
+							<a href="{% url 'fichas:editar_ficha_mestre' ficha.id %}" class="btn btn-sm btn-primary">
+								Editar
+							</a>
+						</td>
+					</tr>
+					{% empty %}
+					<tr>
+						<td colspan="6" class="text-center text-muted">
+							Nenhuma ficha encontrada.
+						</td>
+					</tr>
+					{% endfor %}
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
